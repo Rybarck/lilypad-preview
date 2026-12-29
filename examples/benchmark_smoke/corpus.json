@@ -1,0 +1,20 @@
+{
+  "documents": [
+    {
+      "name": "a.txt",
+      "text": "liberação requer cadastro."
+    },
+    {
+      "name": "b.txt",
+      "text": "cadastro requer conferência."
+    },
+    {
+      "name": "c.txt",
+      "text": "transporte requer seguro."
+    },
+    {
+      "name": "d.txt",
+      "text": "arquivo registra inventário."
+    }
+  ]
+}

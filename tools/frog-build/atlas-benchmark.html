@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>NEXUS Atlas Renderer · Synthetic Benchmark</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0c0d0f;--surface:#141519;--line:#282a30;--ink:#e6e7eb;--muted:#9295a0;--violet:#a89be0;font:13px/1.5 Arial,Helvetica,sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}main{max-width:1500px;margin:auto;padding:28px}header{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:18px}h1{margin:0;font-size:26px;letter-spacing:-.035em}.eyebrow{margin:0 0 5px;color:var(--violet);font:10px Consolas,monospace;letter-spacing:.12em}.intro{color:var(--muted);font-size:11px}.warning{padding:10px 12px;border:1px solid #4c3f21;border-radius:12px;background:#1c1912;color:#d8c79b;font:10px/1.45 Consolas,monospace}.controls{display:flex;align-items:center;gap:8px;margin:18px 0 10px}.controls label{color:var(--muted);font-size:11px}.controls select,.controls button{height:36px;padding:0 12px;border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--ink)}.controls button{background:var(--violet);border-color:var(--violet);color:#15121e;font-weight:700;cursor:pointer}.controls button:disabled{opacity:.5}.map{height:min(64vh,720px);min-height:400px;position:relative;overflow:hidden;border:1px solid var(--line);border-radius:15px;background:#101115}.map canvas{position:absolute;inset:0;width:100%;height:100%}#labels{pointer-events:none}.minimap-preview{position:absolute;right:12px;bottom:12px;width:170px;height:100px;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:#141519}.map .minimap-preview canvas{inset:0;width:100%;height:100%;pointer-events:none}#status{min-height:24px;margin:10px 0;color:var(--muted);font:10px Consolas,monospace}.results{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.metric{padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}.metric small{display:block;color:#858894;font:9px Consolas,monospace;letter-spacing:.08em}.metric strong{display:block;margin-top:4px;font:16px Consolas,monospace;color:var(--ink)}.caveat{margin:12px 0 0;color:#858894;font-size:10px;line-height:1.5}a{color:var(--violet)}@media(max-width:750px){main{padding:15px}header{align-items:flex-start;flex-direction:column}h1{font-size:22px}.controls{flex-wrap:wrap}.map{min-height:360px;height:55vh}.results{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  </style>
+  <script src="/src/nexus/studio/atlas-renderer.js" defer></script>
+  <script src="/tools/frog-build/atlas-benchmark.js" defer></script>
+</head>
+<body>
+  <main>
+    <header><div><p class="eyebrow">NEXUS / RENDERER LAB</p><h1>Atlas graph performance</h1><p class="intro">Deterministic synthetic graphs · same local WebGL renderer and layout worker as the Studio.</p></div><div class="warning">SYNTHETIC DATA ONLY · This page does not load or imitate organizational knowledge.</div></header>
+    <div class="controls"><label for="size">Graph size</label><select id="size"><option value="1000">1,000 nodes</option><option value="10000">10,000 nodes</option><option value="100000">100,000 nodes</option></select><button id="run" type="button">Run benchmark</button><button id="export" type="button" disabled>Export JSON</button></div>
+    <div id="status" role="status">Select a size and run the synthetic renderer benchmark.</div>
+    <div class="map"><canvas id="render" aria-hidden="true"></canvas><canvas id="labels" aria-hidden="true"></canvas><div class="minimap-preview"><canvas id="minimap" aria-hidden="true"></canvas></div></div>
+    <section id="results" class="results" aria-label="Measured results"></section>
+    <p class="caveat">Frame interval depends on browser visibility and host scheduling. Draw submit covers CPU-side WebGL command submission, not GPU completion. The minimap samples up to 12,000 positions for large graphs. Buffer memory estimates renderer vertex buffers; browser heap change appears only when the runtime exposes it and may be affected by garbage collection. Synthetic layout does not measure retrieval, ingestion, ACL or production scale.</p>
+  </main>
+</body>
+</html>

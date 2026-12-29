@@ -1,0 +1,915 @@
+{
+  "strategy": "lexical_bm25",
+  "query": "Quais são os motivos pelos quais um pagamento pode estar bloqueado?",
+  "limit": 5,
+  "indexed_chunks": 60,
+  "chunks": [
+    {
+      "evidence": {
+        "evidence_id": "1aa36f9dadca5361bc04a9d0b6a1a6d0827217a2b062f3ed6c3768b13e4a41cd",
+        "document_revision_id": "ac9883b8fe7ff4804a0703b51281a760b7a12f90112a9ccf431a5427b35e93e3",
+        "start": 475,
+        "end": 888,
+        "quote_sha256": "1608537b0fdadc9843822fa6f4976a875c6758b4380ac0a308c4258f7056dc21"
+      },
+      "score": 8.339456395524673,
+      "rank": 1,
+      "selection": "within_limit",
+      "supplied_to_generation": true,
+      "cited_in_valid_claim": true,
+      "document": "08_Financeiro_Pagamentos_e_Orcamento.txt"
+    },
+    {
+      "evidence": {
+        "evidence_id": "5c15ed459e7f242a2659f529718003d8de4268b867a8b5edfede4cf13fc3a2b8",
+        "document_revision_id": "72f9cbda90ffd0deee6151a0fac1f518bd746605725e89a799ea73060424396e",
+        "start": 493,
+        "end": 753,
+        "quote_sha256": "93859d8884c6d76b38f58eab08baa36a29be50bccd59a0985bcb6bfa9fb5f3b9"
+      },
+      "score": 7.317342373666065,
+      "rank": 2,
+      "selection": "within_limit",
+      "supplied_to_generation": true,
+      "cited_in_valid_claim": false,
+      "document": "07_Juridico_Contratos_e_Fornecedores.txt"
+    },
+    {
+      "evidence": {
+        "evidence_id": "1c760f060db3f4fc36ee38786e4bf67187b09664c58453154c9174617985b68e",
+        "document_revision_id": "fc6a0247875dc4a1cd567b30e4f6d0934152dd2deaa3081744a3340dabc472d3",
+        "start": 616,
+        "end": 924,
+        "quote_sha256": "04ac9732c873ff50170b6599365201d5e8e97e1f8f3fc5e624423a35dedc14ea"
+      },
+      "score": 7.184134419705478,
+      "rank": 3,
+      "selection": "within_limit",
+      "supplied_to_generation": true,
+      "cited_in_valid_claim": false,
+      "document": "01_RH_Onboarding.txt"
+    },
+    {
+      "evidence": {
+        "evidence_id": "487ca36c2a892b60c3ab5ee9187d016c3048925c45768f56aa425e629e231f24",
+        "document_revision_id": "72f9cbda90ffd0deee6151a0fac1f518bd746605725e89a799ea73060424396e",
+        "start": 1706,
+        "end": 2195,
+        "quote_sha256": "fdd0a0b491d42ad0ceeb1105c0ddfe691ae370655988b5e2d9ec9b03b41e9c29"
+      },
+      "score": 5.986928780480973,
+      "rank": 4,
+      "selection": "within_limit",
+      "supplied_to_generation": true,
+      "cited_in_valid_claim": false,
+      "document": "07_Juridico_Contratos_e_Fornecedores.txt"
+    },
+    {
+      "evidence": {
+        "evidence_id": "399459ab438c8c17da08c53426f6739448f9fd73e2c866e449b7600f87ffad6d",
+        "document_revision_id": "6fbba235a00c8433c430784c1cd074015ff38e940d9c6fb79572f3ba516b7bac",
+        "start": 1984,
+        "end": 2148,
+        "quote_sha256": "2163fe93a592de5a523fb37bb55fd3941dd406247357aa21f82492312c52eb2b"
+      },
+      "score": 4.450568945959468,
+      "rank": 5,
+      "selection": "within_limit",
+      "supplied_to_generation": true,
+      "cited_in_valid_claim": true,
+      "document": "06_Compras_Procedimento_de_Aquisicao.txt"
+    },
+    {
+      "evidence": {
+        "evidence_id": "e1ae13d63be9c85192a6d773293e485582045c113030f3fd47a1adc263241f77",
+        "document_revision_id": "6fbba235a00c8433c430784c1cd074015ff38e940d9c6fb79572f3ba516b7bac",
+        "start": 1217,
+        "end": 1523,
+        "quote_sha256": "fdb2dcd0c7b363f2c55f313689dbe3cc2c78ff4d5c39e00b7bf14b1cb1faa269"
+      },
+      "score": 4.128338034333545,
+      "rank": 6,
+      "selection": "below_limit",
+      "supplied_to_generation": false,
+      "cited_in_valid_claim": false,
+      "document": "06_Compras_Procedimento_de_Aquisicao.txt"
+    },
+    {
+      "evidence": {
+        "evidence_id": "540df8fb97e1d0346e4a34ec78b0b2bcced92e449d27f6a3c12431d424b71af0",
+        "document_revision_id": "ed65e70c04f85bc0dcd4785b040186fce9b4fa1f9aa7b2d6a5976751eedbc047",
+        "start": 189,
+        "end": 545,
+        "quote_sha256": "a249ac3387abe8bbc17333ba116f3640dadab31067698c0c353b263f8f82eed6"
+      },
+      "score": 4.128338034333545,
+      "rank": 7,
+      "selection": "below_limit",
+      "supplied_to_generation": false,
+      "cited_in_valid_claim": false,
+      "document": "04_TI_Manual_IdentityCore_e_ServiceDesk.txt"
+    },
+    {
+      "evidence": {
+        "evidence_id": "fd71349c3af4e60f4dacc6bf52c75f4f14c1066f5fbec28bf9dc89838205f69f",
+        "document_revision_id": "fc6a0247875dc4a1cd567b30e4f6d0934152dd2deaa3081744a3340dabc472d3",
+        "start": 1273,
+        "end": 1543,
+        "quote_sha256": "8074a3752cc09e2176f019086e4b3109ee45c7dedfc1f9a91a319eca0b7033cf"
+      },
+      "score": 4.077709432289789,
+      "rank": 8,
+      "selection": "below_limit",
+      "supplied_to_generation": false,
+      "cited_in_valid_claim": false,
+      "document": "01_RH_Onboarding.txt"
+    },
+    {
+      "evidence": {
+        "evidence_id": "3948833cfa1c57a1e1425eff1fef373f07ce2f2ef1e09aa16f56d03b6101f2cd",
+        "document_revision_id": "fc17558e47ea73441ea11c58fa6de44c81d930cf97c3cc48cd012167c5c4e1e3",
+        "start": 1206,
+        "end": 1683,
+        "quote_sha256": "aa5b939608774f512cc733b350e8565dc56d2eb31024ae3f54d6c3bdd633a066"
+      },
+      "score": 3.5676368851207565,
+      "rank": 9,
+      "selection": "below_limit",
+      "supplied_to_generation": false,
+      "cited_in_valid_claim": false,
+      "document": "05_Operacoes_Integracao_e_FactoryFlow.txt"
+    },
+    {
+      "evidence": {
+        "evidence_id": "f081aa4c75f704549af2d5486635c95f381cd11ed7cb3634fde91f22e8dd4d55",
+        "document_revision_id": "ac9883b8fe7ff4804a0703b51281a760b7a12f90112a9ccf431a5427b35e93e3",
+        "start": 1677,
+        "end": 2110,
+        "quote_sha256": "6e57d2eaaa261ec7d2248d5f59560a783e3a33afd7f6d8dde91cda2485b09afb"
+      },
+      "score": 3.494662451821921,
+      "rank": 10,
+      "selection": "below_limit",
+      "supplied_to_generation": false,
+      "cited_in_valid_claim": false,
+      "document": "08_Financeiro_Pagamentos_e_Orcamento.txt"
+    },
+    {
+      "evidence": {
+        "evidence_id": "f69c56fc1e7e09d52bb2be7e8ac6b844796b36642a2f2eed4a8a0a6d30401157",
+        "document_revision_id": "fcff4a7c363f0a45c1e9b1a5abef0a81797617863ea377d7a227cb53af90f6ff",
+        "start": 754,
+        "end": 1232,
+        "quote_sha256": "6f5d3f2c3ce336ccfde67a7b1973c8da2181db6c65afc82d81cbde5535053404"
+      },
+      "score": 3.440723127070272,
+      "rank": 11,
+      "selection": "below_limit",
+      "supplied_to_generation": false,
+      "cited_in_valid_claim": false,
+      "document": "02_TI_Politica_de_Acessos_v3.txt"
+    },
+    {
+      "evidence": {
+        "evidence_id": "2870393601192867062d41da0a5ed952cdb5c6465bdbb6498d42a6a18015b537",
+        "document_revision_id": "ac9883b8fe7ff4804a0703b51281a760b7a12f90112a9ccf431a5427b35e93e3",
+        "start": 0,
+        "end": 475,
+        "quote_sha256": "aaf246de4462f9745ab43630047ed4e2813907249805170c5e888a657ab1e892"
+      },
+      "score": 3.3421091920596377,
+      "rank": 12,
+      "selection": "below_limit",
+      "supplied_to_generation": false,
+      "cited_in_valid_claim": false,
+      "document": "08_Financeiro_Pagamentos_e_Orcamento.txt"
+    },
+    {
+      "evidence": {
+        "evidence_id": "7082255594035aeeb831b66ea507def80d63ad951e9efd8c221c4119f5deb4eb",
+        "document_revision_id": "257e03c9def0907e00529ee2778de15983373be3903a9bcd8cdb67c370ffa599",
+        "start": 1714,
+        "end": 1937,
+        "quote_sha256": "1998c3c24f3901160b0f0c3739f1743efd3e1be7e052e9ae5f6738a3b20dfd3a"
+      },
+      "score": 3.1579618801804688,
+      "rank": 13,
+      "selection": "below_limit",
+      "supplied_to_generation": false,
+      "cited_in_valid_claim": false,
+      "document": "10_TI_Politica_de_Acessos_v2_Arquivo.txt"
+    },
+    {
+      "evidence": {
+        "evidence_id": "2293c039de3d85236c98107c485a63194a0eff28a35f207891cc1e56380f69f1",
+        "document_revision_id": "fc17558e47ea73441ea11c58fa6de44c81d930cf97c3cc48cd012167c5c4e1e3",
+        "start": 467,
+        "end": 868,
+        "quote_sha256": "0e79da1eeb8137c1662f8ad099ed0ba9526e8b0acb112dfd3db8e513b4e5cd93"
+      },
+      "score": 3.1037747671920846,
+      "rank": 14,
+      "selection": "below_limit",
+      "supplied_to_generation": false,
+      "cited_in_valid_claim": false,
+      "document": "05_Operacoes_Integracao_e_FactoryFlow.txt"
+    },
+    {
+      "evidence": {
+        "evidence_id": "5df0e65d7995755d75da9cf7cd5ba2b7f383b7a345c98e6a3c6b51e31be8becf",
+        "document_revision_id": "72f9cbda90ffd0deee6151a0fac1f518bd746605725e89a799ea73060424396e",
+        "start": 753,
+        "end": 1030,
+        "quote_sha256": "25b6689742b73e45f319d6cd44de34b26e6225a11e29e03a5eb93735ac60eaa0"
+      },
+      "score": 2.4615392491750354,
+      "rank": 15,
+      "selection": "below_limit",
+      "supplied_to_generation": false,
+      "cited_in_valid_claim": false,
+      "document": "07_Juridico_Contratos_e_Fornecedores.txt"
+    },
+    {
+      "evidence": {
+        "evidence_id": "00469bccb7541a313309e049d3a738b9e67c4ec1a010235e8557e544849a7844",
+        "document_revision_id": "fc6a0247875dc4a1cd567b30e4f6d0934152dd2deaa3081744a3340dabc472d3",
+        "start": 166,
+        "end": 616,
+        "quote_sha256": "7ae2ad70dc63fc7afaae584ce1ad6f8971d95060af651e0c732969b6b1bd0049"
+      },
+      "score": 2.053642987935127,
+      "rank": 16,
+      "selection": "below_limit",
+      "supplied_to_generation": false,
+      "cited_in_valid_claim": false,
+      "document": "01_RH_Onboarding.txt"
+    },
+    {
+      "evidence": {
+        "evidence_id": "8eda0abe3fe491a88535718a6d1bdf731a095a45c907cbda7dd80a7261f8477f",
+        "document_revision_id": "fcff4a7c363f0a45c1e9b1a5abef0a81797617863ea377d7a227cb53af90f6ff",
+        "start": 0,
+        "end": 440,
+        "quote_sha256": "8e1490a88e00d0ae84ce6044f62e1c3b98eead11ed8b19c76608ec3a2e833ba3"
+      },
+      "score": 2.053642987935127,
+      "rank": 17,
+      "selection": "below_limit",
+      "supplied_to_generation": false,
+      "cited_in_valid_claim": false,
+      "document": "02_TI_Politica_de_Acessos_v3.txt"
+    },
+    {
+      "evidence": {
+        "evidence_id": "df707c4a85ee806501617e9ee70d8ee1a6c41786d393ea86ca4615875c0a4560",
+        "document_revision_id": "6a598886dc02f2a3ca1b9e98de0b51b66989d652f476f8266d90b4b15cd8627f",
+        "start": 1764,
+        "end": 1997,
+        "quote_sha256": "0029880f757f29b8a39d47b4a7416a39d4d5e84c7cd0a30a90943693cc276614"
+      },
+      "score": 1.9327310056172744,
+      "rank": 18,
+      "selection": "below_limit",
+      "supplied_to_generation": false,
+      "cited_in_valid_claim": false,
+      "document": "03_Juridico_Norma_de_Seguranca.txt"
+    },
+    {
+      "evidence": {
+        "evidence_id": "f4dd2de947f3760f59238ac39f94f9929eecacdb3708005dd8a83b5bb5f14fc3",
+        "document_revision_id": "6a598886dc02f2a3ca1b9e98de0b51b66989d652f476f8266d90b4b15cd8627f",
+        "start": 828,
+        "end": 1106,
+        "quote_sha256": "eb484df62c72f1fd906892ad000e2d4be76661642c67fef7a4bef72ef0790a78"
+      },
+      "score": 1.8832145546256882,
+      "rank": 19,
+      "selection": "below_limit",
+      "supplied_to_generation": false,
+      "cited_in_valid_claim": false,
+      "document": "03_Juridico_Norma_de_Seguranca.txt"
+    },
+    {
+      "evidence": {
+        "evidence_id": "1b298685e955d47d4c40f30e4e34f0cdefdd7ebc0ce05ac587dab04d2d0b551f",
+        "document_revision_id": "72fc1ea5108bb5039276954220f58dd1a3256f3c6e8ae5198b0d5f237d1b06bd",
+        "start": 1836,
+        "end": 2107,
+        "quote_sha256": "c9511e71be25a841e72cfbed6e7d0586a65d5de22ab8c7695279945bedc96af7"
+      },
+      "score": 1.8060945021854564,
+      "rank": 20,
+      "selection": "below_limit",
+      "supplied_to_generation": false,
+      "cited_in_valid_claim": false,
+      "document": "09_ServiceDesk_Historico_de_Eventos.txt"
+    },
+    {
+      "evidence": {
+        "evidence_id": "29149c594bc596796dc794c4d9e499de0c6a730943e16c2d3615bce1ba5631e3",
+        "document_revision_id": "fcff4a7c363f0a45c1e9b1a5abef0a81797617863ea377d7a227cb53af90f6ff",
+        "start": 1555,
+        "end": 1855,
+        "quote_sha256": "d19b385031a4ca5c5956af8198f4753a9e1e8bb5d544ad0f29442b90c434e0b0"
+      },
+      "score": 1.7914222938694717,
+      "rank": 21,
+      "selection": "below_limit",
+      "supplied_to_generation": false,
+      "cited_in_valid_claim": false,
+      "document": "02_TI_Politica_de_Acessos_v3.txt"
+    },
+    {
+      "evidence": {
+        "evidence_id": "d6e931bd8cfabc582f2915f7a39873c51ac4c84011f334d4beb422f35afab586",
+        "document_revision_id": "fc6a0247875dc4a1cd567b30e4f6d0934152dd2deaa3081744a3340dabc472d3",
+        "start": 1543,
+        "end": 1847,
+        "quote_sha256": "5ba987b20233a604d3eb6db02b4c7fc3bef884bd5c50651b20aea03bf28856fb"
+      },
+      "score": 1.735042293945849,
+      "rank": 22,
+      "selection": "below_limit",
+      "supplied_to_generation": false,
+      "cited_in_valid_claim": false,
+      "document": "01_RH_Onboarding.txt"
+    },
+    {
+      "evidence": {
+        "evidence_id": "4043785ba07188daab4ac81a7acc140a183b6c8b2e113cb2274307819482fb84",
+        "document_revision_id": "fcff4a7c363f0a45c1e9b1a5abef0a81797617863ea377d7a227cb53af90f6ff",
+        "start": 440,
+        "end": 754,
+        "quote_sha256": "f1f13c50f23475a55a7170080ba3307bd11e9a4690de7e756df61a8a07875e70"
+      },
+      "score": 1.735042293945849,
+      "rank": 23,
+      "selection": "below_limit",
+      "supplied_to_generation": false,
+      "cited_in_valid_claim": false,
+      "document": "02_TI_Politica_de_Acessos_v3.txt"
+    },
+    {
+      "evidence": {
+        "evidence_id": "8148486d3109e0174ee3a134164d6fdeb225af29c9d4edcdfbd2899c2d445f7f",
+        "document_revision_id": "ed65e70c04f85bc0dcd4785b040186fce9b4fa1f9aa7b2d6a5976751eedbc047",
+        "start": 914,
+        "end": 1268,
+        "quote_sha256": "78e6a245c7093dc847dfca211753adca77c46671e63f62d3b6f0fe437025c698"
+      },
+      "score": 1.6821028183706,
+      "rank": 24,
+      "selection": "below_limit",
+      "supplied_to_generation": false,
+      "cited_in_valid_claim": false,
+      "document": "04_TI_Manual_IdentityCore_e_ServiceDesk.txt"
+    },
+    {
+      "evidence": {
+        "evidence_id": "b6f149e14bc786a261aab4d1005d53a07d00eab14d869b9e63874a612ceaad02",
+        "document_revision_id": "6a598886dc02f2a3ca1b9e98de0b51b66989d652f476f8266d90b4b15cd8627f",
+        "start": 484,
+        "end": 828,
+        "quote_sha256": "0f873586827c10a93ebeb2e639e80263795bcd0d736b514b982c6aed0da6b2a6"
+      },
+      "score": 1.656826340133731,
+      "rank": 25,
+      "selection": "below_limit",
+      "supplied_to_generation": false,
+      "cited_in_valid_claim": false,
+      "document": "03_Juridico_Norma_de_Seguranca.txt"
+    },
+    {
+      "evidence": {
+        "evidence_id": "83c60e614d0b41d42afa7ddb08acff175c1ab261d037e3d3f04a914a76fdd269",
+        "document_revision_id": "6fbba235a00c8433c430784c1cd074015ff38e940d9c6fb79572f3ba516b7bac",
+        "start": 824,
+        "end": 1217,
+        "quote_sha256": "15356f93594b923ee3017a96707bc800b3ec1c21ae650b39564819ce654e0f91"
+      },
+      "score": 1.5740419647608987,
+      "rank": 26,
+      "selection": "below_limit",
+      "supplied_to_generation": false,
+      "cited_in_valid_claim": false,
+      "document": "06_Compras_Procedimento_de_Aquisicao.txt"
+    },
+    {
+      "evidence": {
+        "evidence_id": "9255d823ea51c5aa0b0de2dd7a365102a300949094f8c55bb105a44ed2073d57",
+        "document_revision_id": "fc6a0247875dc4a1cd567b30e4f6d0934152dd2deaa3081744a3340dabc472d3",
+        "start": 1847,
+        "end": 2229,
+        "quote_sha256": "d04da639bc0901a0b9b398b8f5597291409d928e3536fa2caf3e5bd4561b0cb3"
+      },
+      "score": 1.5410423273383826,
+      "rank": 27,
+      "selection": "below_limit",
+      "supplied_to_generation": false,
+      "cited_in_valid_claim": false,
+      "document": "01_RH_Onboarding.txt"
+    },
+    {
+      "evidence": {
+        "evidence_id": "2831abac0aeb6dead5cbf965e754b45fae9eee4ba83a50aadda55a6fd8900b10",
+        "document_revision_id": "6fbba235a00c8433c430784c1cd074015ff38e940d9c6fb79572f3ba516b7bac",
+        "start": 0,
+        "end": 482,
+        "quote_sha256": "8bdc1a17f41ea664c5ffd6d8767df71321e1d32943d848de0210c81ef8ec9873"
+      },
+      "score": 1.4691731569620925,
+      "rank": 28,
+      "selection": "below_limit",
+      "supplied_to_generation": false,
+      "cited_in_valid_claim": false,
+      "document": "06_Compras_Procedimento_de_Aquisicao.txt"
+    },
+    {
+      "evidence": {
+        "evidence_id": "b07bab16b87f05a97ae0a8289ec827b25cbff161f69c094e0c21c2efcd6c92ec",
+        "document_revision_id": "72f9cbda90ffd0deee6151a0fac1f518bd746605725e89a799ea73060424396e",
+        "start": 0,
+        "end": 493,
+        "quote_sha256": "ee8e662fadae36d774fcdb8ff75111d5defe9ba22a63be2fff20f40baa774df9"
+      },
+      "score": 1.4498541703366716,
+      "rank": 29,
+      "selection": "below_limit",
+      "supplied_to_generation": false,
+      "cited_in_valid_claim": false,
+      "document": "07_Juridico_Contratos_e_Fornecedores.txt"
+    },
+    {
+      "evidence": {
+        "evidence_id": "ed1ee33d58b0a63754e5c4293aa227eebda74de207160c2834964b2c4b93e6d0",
+        "document_revision_id": "257e03c9def0907e00529ee2778de15983373be3903a9bcd8cdb67c370ffa599",
+        "start": 0,
+        "end": 281,
+        "quote_sha256": "209218e0989327a3c1efa2b8ae1b66b157d2abc3799e99d36190ad77f881cd73"
+      },
+      "score": 0.0,
+      "rank": null,
+      "selection": "no_term_match",
+      "supplied_to_generation": false,
+      "cited_in_valid_claim": false,
+      "document": "10_TI_Politica_de_Acessos_v2_Arquivo.txt"
+    },
+    {
+      "evidence": {
+        "evidence_id": "0d6dd1264c3a4e51327135c89fe57da688d38990325e25b64cdd697f8bd0d629",
+        "document_revision_id": "257e03c9def0907e00529ee2778de15983373be3903a9bcd8cdb67c370ffa599",
+        "start": 281,
+        "end": 565,
+        "quote_sha256": "43e18afe697bc8fc2520712904091e73d89eb932f8e99f4e8e7ef6df14d912a5"
+      },
+      "score": 0.0,
+      "rank": null,
+      "selection": "no_term_match",
+      "supplied_to_generation": false,
+      "cited_in_valid_claim": false,
+      "document": "10_TI_Politica_de_Acessos_v2_Arquivo.txt"
+    },
+    {
+      "evidence": {
+        "evidence_id": "5ca3ce08a5d73fb29e3fe9e86c44e26a87407b0817611d1e442d3ef19a09ca1b",
+        "document_revision_id": "257e03c9def0907e00529ee2778de15983373be3903a9bcd8cdb67c370ffa599",
+        "start": 565,
+        "end": 908,
+        "quote_sha256": "70d14cca5d6a677dfe24ff3fd097d03e782d652396c7bcfb89cbe1ed129d0f03"
+      },
+      "score": 0.0,
+      "rank": null,
+      "selection": "no_term_match",
+      "supplied_to_generation": false,
+      "cited_in_valid_claim": false,
+      "document": "10_TI_Politica_de_Acessos_v2_Arquivo.txt"
+    },
+    {
+      "evidence": {
+        "evidence_id": "f02ae2538f22f138e9b40c262891c77bdfbcaabe01ba56fd0f95b9081c8f073e",
+        "document_revision_id": "257e03c9def0907e00529ee2778de15983373be3903a9bcd8cdb67c370ffa599",
+        "start": 908,
+        "end": 1404,
+        "quote_sha256": "03c5648408f5d74d56913e847afce30dde8a40daa9a07b6074cddcac6e6807b7"
+      },
+      "score": 0.0,
+      "rank": null,
+      "selection": "no_term_match",
+      "supplied_to_generation": false,
+      "cited_in_valid_claim": false,
+      "document": "10_TI_Politica_de_Acessos_v2_Arquivo.txt"
+    },
+    {
+      "evidence": {
+        "evidence_id": "ef1866eb76eebbb019ea13bd29e2d6b99055a9068f1cda437b52b230505fce71",
+        "document_revision_id": "257e03c9def0907e00529ee2778de15983373be3903a9bcd8cdb67c370ffa599",
+        "start": 1404,
+        "end": 1714,
+        "quote_sha256": "9b30dbd54fec8899370e59864f784e508ad38d833ce31784a65dbbde6528cb54"
+      },
+      "score": 0.0,
+      "rank": null,
+      "selection": "no_term_match",
+      "supplied_to_generation": false,
+      "cited_in_valid_claim": false,
+      "document": "10_TI_Politica_de_Acessos_v2_Arquivo.txt"
+    },
+    {
+      "evidence": {
+        "evidence_id": "3ffbed54bb5d43132c88ae4717fcfef5ba15a646a3f03ac55a88a67f4efbd6d0",
+        "document_revision_id": "6a598886dc02f2a3ca1b9e98de0b51b66989d652f476f8266d90b4b15cd8627f",
+        "start": 0,
+        "end": 484,
+        "quote_sha256": "4c514628fddbd700878d2d00bae9c105030567011755d80521fd1eb4e13a6773"
+      },
+      "score": 0.0,
+      "rank": null,
+      "selection": "no_term_match",
+      "supplied_to_generation": false,
+      "cited_in_valid_claim": false,
+      "document": "03_Juridico_Norma_de_Seguranca.txt"
+    },
+    {
+      "evidence": {
+        "evidence_id": "102e92ed3bd8110fbaa3ad5e61a73d398493c5dc7fe3f9ddb54b92f18486bcc0",
+        "document_revision_id": "6a598886dc02f2a3ca1b9e98de0b51b66989d652f476f8266d90b4b15cd8627f",
+        "start": 1106,
+        "end": 1465,
+        "quote_sha256": "faf963e81f593a8caf31d4ad0bdd2729c7a2c14569e714d438cb34b9766c44ea"
+      },
+      "score": 0.0,
+      "rank": null,
+      "selection": "no_term_match",
+      "supplied_to_generation": false,
+      "cited_in_valid_claim": false,
+      "document": "03_Juridico_Norma_de_Seguranca.txt"
+    },
+    {
+      "evidence": {
+        "evidence_id": "9fa282c2fc150bdcd388817fea3e1958984ed2c2f9013ae27c7dd245aeb314c7",
+        "document_revision_id": "6a598886dc02f2a3ca1b9e98de0b51b66989d652f476f8266d90b4b15cd8627f",
+        "start": 1465,
+        "end": 1764,
+        "quote_sha256": "6f289c92549f27d2817598ead48846465bf18efb0f0e0d890cd6391c43b405c3"
+      },
+      "score": 0.0,
+      "rank": null,
+      "selection": "no_term_match",
+      "supplied_to_generation": false,
+      "cited_in_valid_claim": false,
+      "document": "03_Juridico_Norma_de_Seguranca.txt"
+    },
+    {
+      "evidence": {
+        "evidence_id": "58cb7498eec3591ed0b1baf8aee25f514d9479bb3f02032f03fcc2f409ca1e7b",
+        "document_revision_id": "6fbba235a00c8433c430784c1cd074015ff38e940d9c6fb79572f3ba516b7bac",
+        "start": 482,
+        "end": 824,
+        "quote_sha256": "e71ff9717b2079d443832fcc1e2091a578e200c7b09b9dfe45e1422f6f4586e3"
+      },
+      "score": 0.0,
+      "rank": null,
+      "selection": "no_term_match",
+      "supplied_to_generation": false,
+      "cited_in_valid_claim": false,
+      "document": "06_Compras_Procedimento_de_Aquisicao.txt"
+    },
+    {
+      "evidence": {
+        "evidence_id": "e4b7930ff6c9f6da9ad6e7d6d26141662a5e46500b440c5e3dd4fb957d2e85ea",
+        "document_revision_id": "6fbba235a00c8433c430784c1cd074015ff38e940d9c6fb79572f3ba516b7bac",
+        "start": 1523,
+        "end": 1984,
+        "quote_sha256": "e8068234777a14d613b95b87340a0b648c364d5fb0a84f0672ad9d41397d3211"
+      },
+      "score": 0.0,
+      "rank": null,
+      "selection": "no_term_match",
+      "supplied_to_generation": false,
+      "cited_in_valid_claim": false,
+      "document": "06_Compras_Procedimento_de_Aquisicao.txt"
+    },
+    {
+      "evidence": {
+        "evidence_id": "1f2fd0c9810bdbc5e30b968c800712011afef2c609385a8bdb4d64e17a277469",
+        "document_revision_id": "72f9cbda90ffd0deee6151a0fac1f518bd746605725e89a799ea73060424396e",
+        "start": 1030,
+        "end": 1296,
+        "quote_sha256": "36831cd5ac219243b58045d801906c10b81cf763bbd970296c8ed931c854d781"
+      },
+      "score": 0.0,
+      "rank": null,
+      "selection": "no_term_match",
+      "supplied_to_generation": false,
+      "cited_in_valid_claim": false,
+      "document": "07_Juridico_Contratos_e_Fornecedores.txt"
+    },
+    {
+      "evidence": {
+        "evidence_id": "e93439cab259aee421aafc62209da57dcc8d4d9f10726d71487488def0a703eb",
+        "document_revision_id": "72f9cbda90ffd0deee6151a0fac1f518bd746605725e89a799ea73060424396e",
+        "start": 1296,
+        "end": 1706,
+        "quote_sha256": "760f9575829c5e63710333dff4be242d6a8721f6a97f3bdc7fba7742ae54b6e9"
+      },
+      "score": 0.0,
+      "rank": null,
+      "selection": "no_term_match",
+      "supplied_to_generation": false,
+      "cited_in_valid_claim": false,
+      "document": "07_Juridico_Contratos_e_Fornecedores.txt"
+    },
+    {
+      "evidence": {
+        "evidence_id": "4ba30b2babcf4971497e1ef44d1b9daff310d810d6cb425f48ee11dd2a64e3c7",
+        "document_revision_id": "72fc1ea5108bb5039276954220f58dd1a3256f3c6e8ae5198b0d5f237d1b06bd",
+        "start": 0,
+        "end": 477,
+        "quote_sha256": "4ad8e0ef381497c34b10952ad22bceab29a426993f27acfa73a312cc5e6e8e57"
+      },
+      "score": 0.0,
+      "rank": null,
+      "selection": "no_term_match",
+      "supplied_to_generation": false,
+      "cited_in_valid_claim": false,
+      "document": "09_ServiceDesk_Historico_de_Eventos.txt"
+    },
+    {
+      "evidence": {
+        "evidence_id": "742febb1ef288d6468873b47210b3bd7203cb7215ba4fd420195707f9cd27d35",
+        "document_revision_id": "72fc1ea5108bb5039276954220f58dd1a3256f3c6e8ae5198b0d5f237d1b06bd",
+        "start": 477,
+        "end": 939,
+        "quote_sha256": "d3c0a81c2cc220d0a1ca64d5d6993b2f88428c99552bfda70e95204414b4bdef"
+      },
+      "score": 0.0,
+      "rank": null,
+      "selection": "no_term_match",
+      "supplied_to_generation": false,
+      "cited_in_valid_claim": false,
+      "document": "09_ServiceDesk_Historico_de_Eventos.txt"
+    },
+    {
+      "evidence": {
+        "evidence_id": "f03ab65459b7fe5416c980417f38643a579665014f949d2dd4936ca16b223e53",
+        "document_revision_id": "72fc1ea5108bb5039276954220f58dd1a3256f3c6e8ae5198b0d5f237d1b06bd",
+        "start": 939,
+        "end": 1371,
+        "quote_sha256": "f4f60e7d82ef2202573fd563d29628bd97e13ffc89dfb8257c3bb314efdada14"
+      },
+      "score": 0.0,
+      "rank": null,
+      "selection": "no_term_match",
+      "supplied_to_generation": false,
+      "cited_in_valid_claim": false,
+      "document": "09_ServiceDesk_Historico_de_Eventos.txt"
+    },
+    {
+      "evidence": {
+        "evidence_id": "ddc1dc20b9bccfaee62974c23a66036ec2f2c2677ba63f6e735736af71170ee3",
+        "document_revision_id": "72fc1ea5108bb5039276954220f58dd1a3256f3c6e8ae5198b0d5f237d1b06bd",
+        "start": 1371,
+        "end": 1836,
+        "quote_sha256": "2585ac414130120430c17f599f72e090cb50c061554f40fddcc9ddeac3a79208"
+      },
+      "score": 0.0,
+      "rank": null,
+      "selection": "no_term_match",
+      "supplied_to_generation": false,
+      "cited_in_valid_claim": false,
+      "document": "09_ServiceDesk_Historico_de_Eventos.txt"
+    },
+    {
+      "evidence": {
+        "evidence_id": "74ec0ff6ea6260c9d6fcc05d1f3c71c6b67ece51e95ad9472875c34be09a7616",
+        "document_revision_id": "ac9883b8fe7ff4804a0703b51281a760b7a12f90112a9ccf431a5427b35e93e3",
+        "start": 888,
+        "end": 1179,
+        "quote_sha256": "77ec1ca5f1ed222cadd11558b864040e56f7ed3e15c56d43b65493ed8bcde4cd"
+      },
+      "score": 0.0,
+      "rank": null,
+      "selection": "no_term_match",
+      "supplied_to_generation": false,
+      "cited_in_valid_claim": false,
+      "document": "08_Financeiro_Pagamentos_e_Orcamento.txt"
+    },
+    {
+      "evidence": {
+        "evidence_id": "cc5e291d86037de34ebee82d69f5f0c0bf63f463bcdf9328efb131fd96c391ba",
+        "document_revision_id": "ac9883b8fe7ff4804a0703b51281a760b7a12f90112a9ccf431a5427b35e93e3",
+        "start": 1179,
+        "end": 1677,
+        "quote_sha256": "b6e8913c9f069aa4563f11bd86b764bc87e65d03da9d83ec7c25a79558685f36"
+      },
+      "score": 0.0,
+      "rank": null,
+      "selection": "no_term_match",
+      "supplied_to_generation": false,
+      "cited_in_valid_claim": false,
+      "document": "08_Financeiro_Pagamentos_e_Orcamento.txt"
+    },
+    {
+      "evidence": {
+        "evidence_id": "e1648ded8b72d5bfa09a7e0f58fc55a928c5c350dc6fe180777ac86804ed7860",
+        "document_revision_id": "ed65e70c04f85bc0dcd4785b040186fce9b4fa1f9aa7b2d6a5976751eedbc047",
+        "start": 0,
+        "end": 189,
+        "quote_sha256": "d85832a7e92bef4bb27b453b6bc354ce0323d76d47adc8f71ad03c247f1e1194"
+      },
+      "score": 0.0,
+      "rank": null,
+      "selection": "no_term_match",
+      "supplied_to_generation": false,
+      "cited_in_valid_claim": false,
+      "document": "04_TI_Manual_IdentityCore_e_ServiceDesk.txt"
+    },
+    {
+      "evidence": {
+        "evidence_id": "c96ef721d6504a269b5794a2dcaff01981a0267202f16d5b87bd6c2e2ef5347f",
+        "document_revision_id": "ed65e70c04f85bc0dcd4785b040186fce9b4fa1f9aa7b2d6a5976751eedbc047",
+        "start": 545,
+        "end": 914,
+        "quote_sha256": "506fb7aa871d6906153bc0c6afc4b80198c16a9c2ce0768c44449f0073e4386c"
+      },
+      "score": 0.0,
+      "rank": null,
+      "selection": "no_term_match",
+      "supplied_to_generation": false,
+      "cited_in_valid_claim": false,
+      "document": "04_TI_Manual_IdentityCore_e_ServiceDesk.txt"
+    },
+    {
+      "evidence": {
+        "evidence_id": "baac10009601ab158a68df513c524202d5221d3a42af50dd03790edda24b9d94",
+        "document_revision_id": "ed65e70c04f85bc0dcd4785b040186fce9b4fa1f9aa7b2d6a5976751eedbc047",
+        "start": 1268,
+        "end": 1628,
+        "quote_sha256": "3c559e40e6b7c80a859896b7d59a5a22381b7dd4ab19e875b89223ce34a4a0b5"
+      },
+      "score": 0.0,
+      "rank": null,
+      "selection": "no_term_match",
+      "supplied_to_generation": false,
+      "cited_in_valid_claim": false,
+      "document": "04_TI_Manual_IdentityCore_e_ServiceDesk.txt"
+    },
+    {
+      "evidence": {
+        "evidence_id": "792e09e2544d80640de265e346fd8afaeee268a186a14555165ade205634548d",
+        "document_revision_id": "ed65e70c04f85bc0dcd4785b040186fce9b4fa1f9aa7b2d6a5976751eedbc047",
+        "start": 1628,
+        "end": 2118,
+        "quote_sha256": "cdd104124c9db89861e714271b38a60ab33725237eb1e0d45f0a17f8c3f27baf"
+      },
+      "score": 0.0,
+      "rank": null,
+      "selection": "no_term_match",
+      "supplied_to_generation": false,
+      "cited_in_valid_claim": false,
+      "document": "04_TI_Manual_IdentityCore_e_ServiceDesk.txt"
+    },
+    {
+      "evidence": {
+        "evidence_id": "7eb947bf00348818de839b9d75dae9ae05d08e812de3cd28aa889190eb9eaf8b",
+        "document_revision_id": "ed65e70c04f85bc0dcd4785b040186fce9b4fa1f9aa7b2d6a5976751eedbc047",
+        "start": 2118,
+        "end": 2334,
+        "quote_sha256": "8d14eab5ef9d9f4a55b9176c131497e7d1e8d894272f000a23dfbc34342412cb"
+      },
+      "score": 0.0,
+      "rank": null,
+      "selection": "no_term_match",
+      "supplied_to_generation": false,
+      "cited_in_valid_claim": false,
+      "document": "04_TI_Manual_IdentityCore_e_ServiceDesk.txt"
+    },
+    {
+      "evidence": {
+        "evidence_id": "6d63431923e63650b95e692802967924ecb1a7a7cf6f3f79359f24c645a6e683",
+        "document_revision_id": "fc17558e47ea73441ea11c58fa6de44c81d930cf97c3cc48cd012167c5c4e1e3",
+        "start": 0,
+        "end": 467,
+        "quote_sha256": "4431f0edc8ee8c5640c45783a6c176cc7e6df4462a9592ad2d3d59c2fa8eb877"
+      },
+      "score": 0.0,
+      "rank": null,
+      "selection": "no_term_match",
+      "supplied_to_generation": false,
+      "cited_in_valid_claim": false,
+      "document": "05_Operacoes_Integracao_e_FactoryFlow.txt"
+    },
+    {
+      "evidence": {
+        "evidence_id": "187f15ab51c01f942fc0ca8d458a899711867ad7e06ec3694afb45c48cc030b3",
+        "document_revision_id": "fc17558e47ea73441ea11c58fa6de44c81d930cf97c3cc48cd012167c5c4e1e3",
+        "start": 868,
+        "end": 1206,
+        "quote_sha256": "5e020e0e9f67b0c8e088e67a7428c3609e97e2bfee56693c898dc6ebae8a71d9"
+      },
+      "score": 0.0,
+      "rank": null,
+      "selection": "no_term_match",
+      "supplied_to_generation": false,
+      "cited_in_valid_claim": false,
+      "document": "05_Operacoes_Integracao_e_FactoryFlow.txt"
+    },
+    {
+      "evidence": {
+        "evidence_id": "9165e3f5c50fc7ecfba499ae4ecab32fdf839e171220505f3fd2888ddcbda079",
+        "document_revision_id": "fc17558e47ea73441ea11c58fa6de44c81d930cf97c3cc48cd012167c5c4e1e3",
+        "start": 1683,
+        "end": 1981,
+        "quote_sha256": "cef4343d31ef4a7a25cc406887e809a2b0c4b9038b9a6ba7c81b10038c3e5c4d"
+      },
+      "score": 0.0,
+      "rank": null,
+      "selection": "no_term_match",
+      "supplied_to_generation": false,
+      "cited_in_valid_claim": false,
+      "document": "05_Operacoes_Integracao_e_FactoryFlow.txt"
+    },
+    {
+      "evidence": {
+        "evidence_id": "2472b4ddfebb6e77dac040d5a4faa8c1b4e0b2468ef02f14b7a9b639c629274f",
+        "document_revision_id": "fc6a0247875dc4a1cd567b30e4f6d0934152dd2deaa3081744a3340dabc472d3",
+        "start": 0,
+        "end": 166,
+        "quote_sha256": "23d5e9c0d6771af1decce71255b05cbbc1b693e031bdf141f7bcf1820b7c7306"
+      },
+      "score": 0.0,
+      "rank": null,
+      "selection": "no_term_match",
+      "supplied_to_generation": false,
+      "cited_in_valid_claim": false,
+      "document": "01_RH_Onboarding.txt"
+    },
+    {
+      "evidence": {
+        "evidence_id": "9a3018fa4ee598ad56cc39f782e3d75db3d660c940076979e0835e9c2341e67c",
+        "document_revision_id": "fc6a0247875dc4a1cd567b30e4f6d0934152dd2deaa3081744a3340dabc472d3",
+        "start": 924,
+        "end": 1273,
+        "quote_sha256": "693100abc79d7ec4eb38ecc7b992cc9f3f7aa141dd2a8b26b9d63e0554848c6a"
+      },
+      "score": 0.0,
+      "rank": null,
+      "selection": "no_term_match",
+      "supplied_to_generation": false,
+      "cited_in_valid_claim": false,
+      "document": "01_RH_Onboarding.txt"
+    },
+    {
+      "evidence": {
+        "evidence_id": "345756a4689d84e4b9cfc5447dff63ff14459775abcde62191f0776040fb30c4",
+        "document_revision_id": "fc6a0247875dc4a1cd567b30e4f6d0934152dd2deaa3081744a3340dabc472d3",
+        "start": 2229,
+        "end": 2404,
+        "quote_sha256": "cfc2b8e150cba2af5f0cf618e129cc57151e151e6ed054d529143dcbd2b0ddad"
+      },
+      "score": 0.0,
+      "rank": null,
+      "selection": "no_term_match",
+      "supplied_to_generation": false,
+      "cited_in_valid_claim": false,
+      "document": "01_RH_Onboarding.txt"
+    },
+    {
+      "evidence": {
+        "evidence_id": "d049c3550268bd6ed5ce6e4b409714ea48b3e2fc21055f1cdd4562fb0bb1c8c1",
+        "document_revision_id": "fcff4a7c363f0a45c1e9b1a5abef0a81797617863ea377d7a227cb53af90f6ff",
+        "start": 1232,
+        "end": 1555,
+        "quote_sha256": "995a2fcb322386028999fac6e326cbb2839dd876ac329189c96e432da6448450"
+      },
+      "score": 0.0,
+      "rank": null,
+      "selection": "no_term_match",
+      "supplied_to_generation": false,
+      "cited_in_valid_claim": false,
+      "document": "02_TI_Politica_de_Acessos_v3.txt"
+    },
+    {
+      "evidence": {
+        "evidence_id": "d94337b4a136490bddf3fa19dc79feb539d9e4a4fde1f92d14e1740b213931a9",
+        "document_revision_id": "fcff4a7c363f0a45c1e9b1a5abef0a81797617863ea377d7a227cb53af90f6ff",
+        "start": 1855,
+        "end": 2120,
+        "quote_sha256": "46ddeeffa32750f26617e6dd282a7e3a26bd76fb40c731ec5df5ccb5468da194"
+      },
+      "score": 0.0,
+      "rank": null,
+      "selection": "no_term_match",
+      "supplied_to_generation": false,
+      "cited_in_valid_claim": false,
+      "document": "02_TI_Politica_de_Acessos_v3.txt"
+    }
+  ],
+  "limitations": [
+    "Recomputed against the supplied index; this does not prove historical index identity.",
+    "Citations identify references, not semantic entailment or model attention.",
+    "No ACL or publication boundary; use only a fully pre-authorized corpus."
+  ],
+  "indexed_documents": 10,
+  "recorded_message_id": 78
+}

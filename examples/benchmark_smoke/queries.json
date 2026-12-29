@@ -1,0 +1,16 @@
+{
+  "queries": [
+    {
+      "query_id": "q1",
+      "query": "liberação"
+    },
+    {
+      "query_id": "q2",
+      "query": "transporte"
+    },
+    {
+      "query_id": "q3",
+      "query": "palavrainexistente"
+    }
+  ]
+}

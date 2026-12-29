@@ -1,0 +1,21 @@
+{
+  "name": "motion-lilypad",
+  "version": "1.0.0",
+  "description": "",
+  "main": "film.cjs",
+  "scripts": {
+    "frog": "node frog.cjs",
+    "preview": "node film.cjs --preview",
+    "render": "node film.cjs"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "commonjs",
+  "dependencies": {
+    "@ffmpeg-installer/win32-x64": "4.1.0",
+    "@fontsource/inter": "6.0.1",
+    "@napi-rs/canvas": "1.2.1",
+    "playwright-core": "1.66.1"
+  },
+  "private": true
+}

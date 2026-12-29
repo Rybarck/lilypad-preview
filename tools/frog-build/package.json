@@ -1,0 +1,17 @@
+{
+  "name": "nexus-frog-build",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build": "esbuild frog.ts --bundle --format=iife --global-name=NexusFrog --minify --legal-comments=inline --outfile=../../src/nexus/studio/frog.js",
+    "build:bubbles": "node -e \"const fs=require('fs'); fs.copyFileSync('node_modules/bubblesets-js/build/index.umd.min.js','../../src/nexus/studio/bubblesets.vendor.js'); fs.copyFileSync('node_modules/bubblesets-js/LICENSE','../../src/nexus/studio/bubblesets.LICENSE.txt')\"",
+    "build:neural": "esbuild ./neural.js --bundle --format=iife --minify --legal-comments=inline --outfile=../../src/nexus/studio/atlas-neural.js"
+  },
+  "devDependencies": {
+    "3d-force-graph": "1.79.0",
+    "bubblesets-js": "2.3.4",
+    "d3-force-3d": "3.0.8",
+    "esbuild": "0.28.2",
+    "three": "0.187.0"
+  }
+}

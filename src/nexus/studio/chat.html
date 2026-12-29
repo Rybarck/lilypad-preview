@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lilypad — Conversas</title>
+  <link rel="stylesheet" href="/chat.css">
+  <link rel="stylesheet" href="/atlas.css">
+  <script src="/frog.js" defer></script>
+  <script src="/files.js" defer></script>
+  <script src="/atlas-renderer.js" defer></script>
+  <script src="/atlas-neural.js" defer></script>
+  <script src="/atlas-physics.js" defer></script>
+  <script src="/atlas.js" defer></script>
+  <script src="/chat.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" aria-label="Navegação principal">
+      <a class="brand" href="/" aria-label="Lilypad">Lilypad</a>
+      <section class="sidebar-section project-section" aria-label="Projetos">
+        <button id="project-select" class="project-trigger" type="button" aria-expanded="false" aria-controls="project-menu">
+          <span class="project-avatar" aria-hidden="true"></span>
+          <span class="project-trigger-text"><strong id="project-name">Carregando…</strong><small>Projeto atual</small></span>
+          <svg class="project-chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="m8 10 4-4 4 4M8 14l4 4 4-4"/></svg>
+        </button>
+        <div id="project-menu" class="project-menu" hidden>
+          <div class="project-menu-inner">
+            <div id="project-list" class="project-list" aria-label="Selecionar projeto"></div>
+            <button id="project-create" class="project-create" type="button"><span aria-hidden="true">＋</span> Criar novo projeto</button>
+          </div>
+        </div>
+      </section>
+      <section class="sidebar-section main-section" aria-label="Principal">
+        <p class="sidebar-heading">Principal</p>
+        <button class="nav-item" id="new-chat" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Nova conversa</span></button>
+        <label class="nav-search">
+          <span class="visually-hidden">Pesquisar conversas</span>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m16 16 4.5 4.5"/></svg>
+          <input id="chat-search" type="search" placeholder="Pesquisar" autocomplete="off">
+        </label>
+      </section>
+      <section class="sidebar-section workspace-section" aria-label="Espaço de trabalho">
+        <p class="sidebar-heading">Espaço de trabalho</p>
+        <nav class="workspace-nav" aria-label="Espaço de trabalho">
+          <button class="nav-item" id="atlas-nav" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="18" r="2.2"/><circle cx="19" cy="18" r="2.2"/><path d="m10.9 7-4.8 9m7 0-4.8-9m-1.1 11h9.6"/></svg><span>Atlas</span></button>
+          <button class="nav-item" id="sources-nav" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6.5h7l2 2h9v10.8a1.2 1.2 0 0 1-1.2 1.2H4.2A1.2 1.2 0 0 1 3 19.3z"/><path d="M3 9h18"/></svg><span>Arquivos</span></button>
+        </nav>
+      </section>
+      <section class="sidebar-section recent-section" aria-label="Conversas recentes">
+        <p class="sidebar-heading">Recentes</p>
+        <nav id="conversation-list" class="conversation-list" aria-label="Histórico de conversas"></nav>
+      </section>
+      <div class="sidebar-spacer" aria-hidden="true"></div>
+      <section class="sidebar-section account-section" aria-label="Conta">
+        <button class="section-toggle" id="account-toggle" type="button" aria-expanded="false" aria-controls="account-actions"><span>Conta</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+        <div class="account-actions" id="account-actions" hidden><button id="model-settings-nav" class="nav-item" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.5-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.5.9l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.7Z" transform="translate(-1 -1) scale(1.08)"/></svg><span>Provedores de IA</span></button></div>
+      </section>
+    </aside>
+    <main class="main">
+      <header class="topbar chat-topbar" id="topbar"><h1 id="conversation-title">Nova conversa</h1><button id="back-chat" class="settings-link" type="button" hidden>Voltar ao chat</button></header>
+      <section class="thread" id="thread" aria-label="Mensagens da conversa" aria-live="polite" aria-relevant="additions">
+        <div class="welcome" id="welcome"><div class="welcome-icon" id="welcome-frog" aria-hidden="true"></div><h2>O que vamos descobrir?</h2><div id="suggestions" class="suggestions" aria-label="Sugestões das fontes carregadas"></div></div>
+        <div class="messages" id="messages"></div>
+      </section>
+      <section id="sources-view" class="sources-view" aria-labelledby="sources-heading" hidden><div class="sources-inner"><header class="sources-heading"><h2 id="sources-heading" tabindex="-1">Tudo começa com suas fontes</h2><p>Reúna seus documentos e descubra o conhecimento que existe neles.</p></header><div class="sources-cards"><div class="sources-intro"><div><span class="source-card-icon" aria-hidden="true">＋</span><h3>Seu conhecimento,<br>em um só lugar.</h3><p>Adicione documentos para consultar no chat.</p></div><div><button id="source-upload" class="source-action primary-action" type="button">Adicionar arquivos <span aria-hidden="true">↗</span></button><input id="source-files" type="file" accept=".txt,.md,.csv,.tsv,.pdf,.docx" multiple hidden></div></div><div class="source-illustration" ><span class="visually-hidden">Sapinho com notebook em uma ilha verde cercada por água.</span><p>Menos busca,<br><em>mais descobertas.</em></p></div><div id="source-dropzone" class="source-guide source-dropzone"><span class="source-guide-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 15V4m-4 4 4-4 4 4M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></svg></span><h3>Arraste seus arquivos<br>até aqui.</h3><p>Ou escolha arquivos do seu computador.</p><button id="source-upload-card" class="source-drop-button" type="button">Carregar arquivos <span aria-hidden="true">↗</span></button></div></div><div class="source-list-heading"><div><span class="source-section-label">SUA BIBLIOTECA</span><h3>Documentos</h3></div><div class="source-list-controls"><span id="source-count"></span><div class="source-view-switch" role="group" aria-label="Visualização dos arquivos"><button id="source-view-grid" type="button" aria-label="Visualização em grade" aria-pressed="true" title="Grade"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg></button><button id="source-view-list" type="button" aria-label="Visualização em lista" aria-pressed="false" title="Lista"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></button></div></div></div><div id="index-notice" class="index-notice" role="status" aria-live="polite" hidden><span id="index-notice-text"></span><button id="index-open-atlas" type="button">Abrir Atlas</button></div><ul id="source-list" class="source-list is-grid"></ul><p class="source-footnote">PDF, DOCX, TXT, MD, CSV ou TSV · até 5 MB por arquivo e 200 KB de texto extraído · fontes salvas localmente sem criptografia. Use apenas dados autorizados e não sensíveis.</p><p id="source-status" class="status" role="status" aria-live="polite"></p></div></section>
+      <section id="atlas-view" class="atlas-view" aria-labelledby="atlas-heading" hidden>
+        <header class="atlas-heading">
+          <div class="atlas-build-info"><h2 id="atlas-heading" tabindex="-1">Knowledge Atlas</h2><span id="atlas-build-status" role="status"></span></div>
+          <div class="atlas-heading-actions"><button id="atlas-build" class="atlas-primary-button" type="button" hidden></button><button id="atlas-refresh" class="atlas-secondary-button" type="button" aria-label="Atualizar mapa">↻</button></div>
+        </header>
+        <details class="atlas-note"><summary>Sobre este mapa</summary><p>Cada ponto é um documento. Linhas representam referências internas explícitas entre arquivos importados. O inspetor mostra links pendentes e trechos das fontes. Este laboratório não aplica ACL. Use documentos sintéticos ou previamente autorizados e não sensíveis.</p></details>
+        <div id="atlas-graph-workspace" class="atlas-workspace">
+          <section class="atlas-map-panel" aria-label="Visualização do Knowledge Atlas">
+        <div class="atlas-modebar">
+          <div class="atlas-mode-tabs" role="tablist" aria-label="Modo de visualização">
+            <button id="atlas-mode-universe" class="atlas-mode-tab selected" type="button" role="tab" aria-selected="true" data-mode="universe">Universo</button>
+            <button id="atlas-mode-focus" class="atlas-mode-tab" type="button" role="tab" aria-selected="false" data-mode="focus">Foco</button>
+            <button id="atlas-mode-constellation" class="atlas-mode-tab" type="button" role="tab" aria-selected="false" data-mode="constellation">Constelação</button>
+            <button id="atlas-mode-neural" class="atlas-mode-tab" type="button" role="tab" aria-selected="false" data-mode="neural">Neural</button>
+          </div>
+          <div class="atlas-global-controls">
+            <label class="atlas-theme-toggle"><input id="atlas-dark-theme" type="checkbox"> <span>Tema escuro</span></label>
+            <label class="atlas-search-wrap"><span class="visually-hidden">Buscar documentos e entidades</span><span aria-hidden="true">⌕</span><input id="atlas-search" type="search" placeholder="Buscar no Atlas…" autocomplete="off"></label>
+            <label class="atlas-select-wrap"><span class="visually-hidden">Filtrar grupo conectado</span><select id="atlas-component-filter" aria-label="Filtrar grupo"><option value="all">Todos os grupos</option></select></label>
+            <label id="atlas-depth-wrap" class="atlas-select-wrap" hidden><span class="visually-hidden">Profundidade de vizinhança</span><select id="atlas-depth" aria-label="Profundidade de vizinhança"><option value="1">1 salto</option><option value="2" selected>2 saltos</option><option value="3">3 saltos</option></select></label>
+          </div>
+        </div>
+            <div class="atlas-toolbar"><div class="atlas-map-state"><span class="atlas-live-dot" aria-hidden="true"></span><span id="atlas-count" role="status">Carregando mapa…</span><span id="atlas-layout-state" class="visually-hidden">Layout local</span><span id="atlas-result-limit" class="atlas-result-limit"></span><span id="atlas-bubbles-status" class="atlas-result-limit" role="status" hidden></span></div><div class="atlas-graph-controls"><label class="atlas-label-toggle" hidden><input id="atlas-show-related" type="checkbox"> Sugestões</label><label class="atlas-label-toggle" hidden><input id="atlas-show-fragments" type="checkbox"> Trechos</label><label class="atlas-label-toggle"><input id="atlas-show-unresolved" type="checkbox" checked> Pendentes</label><label class="atlas-label-toggle"><input id="atlas-show-orphans" type="checkbox" checked> Órfãos</label><label class="atlas-label-toggle"><input id="atlas-show-labels" type="checkbox" checked> Rótulos</label><button id="atlas-zoom-out" type="button" aria-label="Diminuir zoom">−</button><button id="atlas-zoom-in" type="button" aria-label="Aumentar zoom">＋</button><button id="atlas-reset" type="button" aria-label="Ajustar mapa à tela">Ajustar</button></div></div>
+            <div id="atlas-focus-tools" class="atlas-focus-tools" hidden><label class="visually-hidden" for="atlas-focus-anchor">Item de foco</label><select id="atlas-focus-anchor" aria-label="Item de foco"><option value="">Item de foco…</option></select><label class="visually-hidden" for="atlas-path-target">Destino</label><select id="atlas-path-target" aria-label="Destino do caminho"><option value="">Destino…</option></select><button id="atlas-find-path" class="atlas-secondary-button" type="button">Encontrar caminho</button><button id="atlas-focus-clear" class="atlas-text-button" type="button">Limpar</button><p id="atlas-path-status" role="status"></p></div>
+            <div id="atlas-stage" class="atlas-stage"><details class="atlas-physics"><summary>Física e grupos</summary><div id="atlas-physics-controls"></div><div id="atlas-color-groups"></div><button id="atlas-add-color-group" type="button">Adicionar grupo de cor</button></details><canvas id="atlas-render" aria-hidden="true"></canvas><canvas id="atlas-labels" aria-hidden="true"></canvas><div id="atlas-neural" class="atlas-neural" hidden></div><p class="neural-hint">Arraste para mover · role para aproximar<br>Pulsos ambientes são ilustrativos</p><div id="atlas-empty" class="atlas-empty" hidden></div><div class="atlas-minimap-wrap" hidden><canvas id="atlas-minimap" aria-hidden="true"></canvas></div></div>
+          </section>
+          <aside id="atlas-inspector" class="atlas-inspector" aria-label="Documentos e detalhes">
+            <div class="atlas-inspector-heading"><div><h3 id="atlas-inspector-title">Itens do mapa</h3></div><button id="atlas-inspector-toggle" type="button" aria-label="Recolher painel" aria-expanded="true">↗</button></div>
+            <div id="atlas-inspector-content" class="atlas-inspector-content"><p class="atlas-inspector-empty">Selecione um item para ver os detalhes.</p><div id="atlas-detail" class="atlas-detail" aria-live="polite"></div><section id="atlas-folders" aria-label="Pastas do Atlas"></section><section class="atlas-item-index" aria-label="Itens navegáveis"><div class="atlas-index-head"><h3>Itens</h3><span id="atlas-index-count">0</span></div><div id="atlas-items" class="atlas-items" role="listbox" aria-label="Itens do mapa"></div></section></div>
+          </aside>
+        </div>
+      </section>
+      <div class="compose-wrap" id="compose-wrap">
+        <div class="notice" id="provider-notice" role="status">Conectando ao servidor local...</div>
+        <div id="chatgpt-plan-indicator" class="plan-indicator" hidden><span>Using ChatGPT plan</span><a href="https://chatgpt.com/settings/usage" target="_blank" rel="noopener noreferrer">Manage usage</a></div>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+        <form class="composer" id="composer">
+          <ul id="attachments" class="attachments" aria-label="Arquivos anexados" aria-live="polite"></ul>
+          <div class="composer-inner">
+            <label for="chat-input" class="visually-hidden">Escreva sua mensagem</label>
+            <textarea id="chat-input" rows="2" maxlength="4000" placeholder="Pergunte alguma coisa..." required></textarea>
+            <div class="composer-actions">
+              <div class="compose-tools">
+                <button id="attach" type="button" class="attach-button" aria-label="Anexar arquivo de texto" title="Anexar PDF, DOCX ou texto"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+                <input id="chat-files" type="file" accept=".txt,.md,.csv,.tsv,.pdf,.docx" multiple hidden>
+                <button id="composer-sources" class="composer-sources" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4.5h10.5L19 8v11.5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-14a1 1 0 0 1 1-1Z"/><path d="M15 4.5V8h4M8 12h7M8 15.5h7"/></svg><span>Fontes</span><svg class="control-chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></button>
+              </div>
+              <div class="compose-right">
+                <button id="model-open" class="model-button" type="button" aria-haspopup="dialog" aria-controls="model-picker" aria-expanded="false"><svg id="model-icon-openai" class="model-icon openai-icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M22.282 9.821a6 6 0 0 0-.516-4.91a6.05 6.05 0 0 0-6.51-2.9A6.065 6.065 0 0 0 4.981 4.18a6 6 0 0 0-3.998 2.9a6.05 6.05 0 0 0 .743 7.097a5.98 5.98 0 0 0 .51 4.911a6.05 6.05 0 0 0 6.515 2.9A6 6 0 0 0 13.26 24a6.06 6.06 0 0 0 5.772-4.206a6 6 0 0 0 3.997-2.9a6.06 6.06 0 0 0-.747-7.073M13.26 22.43a4.48 4.48 0 0 1-2.876-1.04l.141-.081l4.779-2.758a.8.8 0 0 0 .392-.681v-6.737l2.02 1.168a.07.07 0 0 1 .038.052v5.583a4.504 4.504 0 0 1-4.494 4.494M3.6 18.304a4.47 4.47 0 0 1-.535-3.014l.142.085l4.783 2.759a.77.77 0 0 0 .78 0l5.843-3.369v2.332a.08.08 0 0 1-.033.062L9.74 19.95a4.5 4.5 0 0 1-6.14-1.646M2.34 7.896a4.5 4.5 0 0 1 2.366-1.973V11.6a.77.77 0 0 0 .388.677l5.815 3.354l-2.02 1.168a.08.08 0 0 1-.071 0l-4.83-2.786A4.504 4.504 0 0 1 2.34 7.872zm16.597 3.855l-5.833-3.387L15.119 7.2a.08.08 0 0 1 .071 0l4.83 2.791a4.494 4.494 0 0 1-.676 8.105v-5.678a.79.79 0 0 0-.407-.667m2.01-3.023l-.141-.085l-4.774-2.782a.78.78 0 0 0-.785 0L9.409 9.23V6.897a.07.07 0 0 1 .028-.061l4.83-2.787a4.5 4.5 0 0 1 6.68 4.66zm-12.64 4.135l-2.02-1.164a.08.08 0 0 1-.038-.057V6.075a4.5 4.5 0 0 1 7.375-3.453l-.142.08L8.704 5.46a.8.8 0 0 0-.393.681zm1.097-2.365l2.602-1.5l2.607 1.5v2.999l-2.597 1.5l-2.607-1.5Z"/></svg><span id="model-name">Selecionar modelos</span><svg class="model-chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></button>
+                <button id="send" type="submit" aria-label="Enviar mensagem" title="Enviar mensagem"><svg class="send-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 19V5M6.5 10.5 12 5l5.5 5.5"/></svg><svg class="stop-icon" aria-hidden="true" viewBox="0 0 24 24" hidden><rect x="7" y="7" width="10" height="10" rx="1" fill="currentColor" stroke="none"/></svg></button>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+      <dialog id="model-dialog" class="model-dialog connection-dialog" aria-labelledby="connection-title">
+        <!-- OpenAI icon: Simple Icons, CC0 1.0, https://simpleicons.org/ -->
+        <div class="connection-card"><button id="connection-close" class="connection-close" type="button" aria-label="Fechar">×</button><h2 id="connection-title">Conectar provedor</h2><p class="connection-subtitle">Comece conectando sua conta ChatGPT.</p><div class="connection-options"><button id="connect-free" type="button" class="connection-option"><span class="connection-logo" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22.282 9.821a6 6 0 0 0-.516-4.91a6.05 6.05 0 0 0-6.51-2.9A6.065 6.065 0 0 0 4.981 4.18a6 6 0 0 0-3.998 2.9a6.05 6.05 0 0 0 .743 7.097a5.98 5.98 0 0 0 .51 4.911a6.05 6.05 0 0 0 6.515 2.9A6 6 0 0 0 13.26 24a6.06 6.06 0 0 0 5.772-4.206a6 6 0 0 0 3.997-2.9a6.06 6.06 0 0 0-.747-7.073M13.26 22.43a4.48 4.48 0 0 1-2.876-1.04l.141-.081l4.779-2.758a.8.8 0 0 0 .392-.681v-6.737l2.02 1.168a.07.07 0 0 1 .038.052v5.583a4.504 4.504 0 0 1-4.494 4.494M3.6 18.304a4.47 4.47 0 0 1-.535-3.014l.142.085l4.783 2.759a.77.77 0 0 0 .78 0l5.843-3.369v2.332a.08.08 0 0 1-.033.062L9.74 19.95a4.5 4.5 0 0 1-6.14-1.646M2.34 7.896a4.5 4.5 0 0 1 2.366-1.973V11.6a.77.77 0 0 0 .388.677l5.815 3.354l-2.02 1.168a.08.08 0 0 1-.071 0l-4.83-2.786A4.504 4.504 0 0 1 2.34 7.872zm16.597 3.855l-5.833-3.387L15.119 7.2a.08.08 0 0 1 .071 0l4.83 2.791a4.494 4.494 0 0 1-.676 8.105v-5.678a.79.79 0 0 0-.407-.667m2.01-3.023l-.141-.085l-4.774-2.782a.78.78 0 0 0-.785 0L9.409 9.23V6.897a.07.07 0 0 1 .028-.061l4.83-2.787a4.5 4.5 0 0 1 6.68 4.66zm-12.64 4.135l-2.02-1.164a.08.08 0 0 1-.038-.057V6.075a4.5 4.5 0 0 1 7.375-3.453l-.142.08L8.704 5.46a.8.8 0 0 0-.393.681zm1.097-2.365l2.602-1.5l2.607 1.5v2.999l-2.597 1.5l-2.607-1.5Z"/></svg></span><span>ChatGPT Free</span><span class="connection-arrow" aria-hidden="true">→</span></button><button id="connect-paid" type="button" class="connection-option"><span class="connection-logo" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22.282 9.821a6 6 0 0 0-.516-4.91a6.05 6.05 0 0 0-6.51-2.9A6.065 6.065 0 0 0 4.981 4.18a6 6 0 0 0-3.998 2.9a6.05 6.05 0 0 0 .743 7.097a5.98 5.98 0 0 0 .51 4.911a6.05 6.05 0 0 0 6.515 2.9A6 6 0 0 0 13.26 24a6.06 6.06 0 0 0 5.772-4.206a6 6 0 0 0 3.997-2.9a6.06 6.06 0 0 0-.747-7.073M13.26 22.43a4.48 4.48 0 0 1-2.876-1.04l.141-.081l4.779-2.758a.8.8 0 0 0 .392-.681v-6.737l2.02 1.168a.07.07 0 0 1 .038.052v5.583a4.504 4.504 0 0 1-4.494 4.494M3.6 18.304a4.47 4.47 0 0 1-.535-3.014l.142.085l4.783 2.759a.77.77 0 0 0 .78 0l5.843-3.369v2.332a.08.08 0 0 1-.033.062L9.74 19.95a4.5 4.5 0 0 1-6.14-1.646M2.34 7.896a4.5 4.5 0 0 1 2.366-1.973V11.6a.77.77 0 0 0 .388.677l5.815 3.354l-2.02 1.168a.08.08 0 0 1-.071 0l-4.83-2.786A4.504 4.504 0 0 1 2.34 7.872zm16.597 3.855l-5.833-3.387L15.119 7.2a.08.08 0 0 1 .071 0l4.83 2.791a4.494 4.494 0 0 1-.676 8.105v-5.678a.79.79 0 0 0-.407-.667m2.01-3.023l-.141-.085l-4.774-2.782a.78.78 0 0 0-.785 0L9.409 9.23V6.897a.07.07 0 0 1 .028-.061l4.83-2.787a4.5 4.5 0 0 1 6.68 4.66zm-12.64 4.135l-2.02-1.164a.08.08 0 0 1-.038-.057V6.075a4.5 4.5 0 0 1 7.375-3.453l-.142.08L8.704 5.46a.8.8 0 0 0-.393.681zm1.097-2.365l2.602-1.5l2.607 1.5v2.999l-2.597 1.5l-2.607-1.5Z"/></svg></span><span>ChatGPT Planos pagos</span><span class="connection-arrow" aria-hidden="true">→</span></button></div><p id="connection-status" class="connection-status" role="status" aria-live="polite"></p><a id="connection-auth" href="#" target="_blank" rel="noopener noreferrer" hidden>Abrir página de autorização</a><button id="connection-disconnect" class="connection-disconnect" type="button" hidden>Desconectar conta</button><p class="connection-footnote">Mensagens, anexos e trechos recuperados podem ser enviados à OpenAI. Use apenas conteúdo autorizado e não sensível.</p></div>
+        <div hidden>
+        <div class="dialog-heading"><div><p class="control-kicker">PAINEL DE CONTROLE · IA</p><h2 id="model-title">Provedores de IA</h2><p>Use a conexão escolhida para gerar respostas; embeddings locais são usados automaticamente quando necessário.</p></div><button id="model-close" type="button" aria-label="Fechar">×</button></div>
+        <section id="chatgpt-provider" class="model-section" aria-labelledby="chatgpt-provider-heading">
+          <div class="openai-chooser">
+            <div class="openai-breadcrumb"><span>Conectar</span><span aria-hidden="true">›</span><strong>◉ &nbsp;OpenAI</strong></div>
+            <p>Escolha como conectar OpenAI.</p>
+            <button id="chatgpt-connect" class="openai-method" type="button"><span aria-hidden="true">⇥</span>Sign in with ChatGPT</button>
+            <button id="codex-legacy-connect" class="openai-method" type="button"><span aria-hidden="true">⇥</span>Codex browser (legacy)</button>
+          </div>
+          <details class="openai-details" id="chatgpt-details"><summary id="chatgpt-provider-heading">Gerenciar Sign in with ChatGPT</summary>
+          <p id="chatgpt-status" class="provider-state" role="status" aria-live="polite">Verificando armazenamento seguro…</p>
+          <label for="chatgpt-account">Conta conectada</label>
+          <select id="chatgpt-account" disabled><option value="">Nenhuma conta conectada</option></select>
+          <p id="chatgpt-identity" class="model-key-note"></p>
+          <p id="chatgpt-permission" class="model-key-note"></p>
+          <p id="chatgpt-expiry" class="model-key-note"></p>
+          <div class="chatgpt-actions">
+            <button id="chatgpt-reauth" class="source-action" type="button" disabled>Reauthenticate</button>
+            <button id="chatgpt-add-account" class="source-action" type="button">Add account</button>
+            <button id="chatgpt-disconnect" class="source-action" type="button" disabled>Disconnect</button>
+          </div>
+          <a id="chatgpt-open-auth" class="chatgpt-open-auth" href="#" target="_blank" rel="noopener noreferrer" hidden>Open the ChatGPT authorization page</a>
+          <label for="chatgpt-model">Default generation model</label>
+          <select id="chatgpt-model" disabled><option value="">Connect and authorize plan usage to load models</option></select>
+          <p class="model-key-note">A listing does not guarantee access: the selected model must successfully complete a request for this account.</p>
+          <div class="chatgpt-actions"><button id="chatgpt-model-refresh" class="source-action" type="button" disabled>Refresh models</button><button id="chatgpt-model-use" class="source-action primary-action" type="button" disabled>Use ChatGPT for generation</button></div>
+          <label for="active-provider">Active generation provider</label>
+          <div class="provider-choice"><select id="active-provider" aria-label="Active generation provider"><option value="">No provider selected</option><option value="chatgpt">ChatGPT</option><option value="codex_legacy">Codex browser (legacy)</option><option value="openrouter">OpenRouter</option><option value="ollama">Ollama</option></select><button id="active-provider-use" class="source-action" type="button">Apply</button></div>
+          <p id="chatgpt-embedding-note" class="model-key-note"></p>
+          <p class="chatgpt-disclosure">Mensagens, anexos e trechos recuperados podem ser enviados à OpenAI para gerar respostas nesta conta. Use somente conteúdo autorizado e não sensível.</p>
+          <p class="chatgpt-usage-note">Usage totals are not exposed by this integration. <a href="https://chatgpt.com/settings/usage" target="_blank" rel="noopener noreferrer">Manage usage in ChatGPT</a>.</p>
+          <label class="chatgpt-consent"><input id="chatgpt-test-consent" type="checkbox"><span>Allow a one-time test prompt to be sent to ChatGPT. This uses my plan allowance.</span></label>
+          <button id="chatgpt-test" class="source-action" type="button" disabled>Test connection</button>
+          <p id="chatgpt-test-result" class="model-key-note" role="status" aria-live="polite"></p>
+          </details>
+          <details class="openai-details" id="codex-legacy-details"><summary>Gerenciar Codex browser (legacy)</summary>
+          <p class="model-key-note">Use sua conta conectada ao Codex. As solicitações usam os limites dessa conta.</p>
+          <div class="chatgpt-actions"><button id="codex-legacy-status" class="source-action" type="button">Verificar conexão</button><button id="codex-legacy-disconnect" class="source-action" type="button">Desconectar</button></div>
+          <p id="codex-legacy-message" class="model-key-note" role="status" aria-live="polite"></p>
+          <button id="codex-legacy-models" class="source-action" type="button">Consultar catálogo Codex</button>
+          <label for="codex-legacy-model">Modelo Codex</label>
+          <select id="codex-legacy-model" disabled><option value="">Conecte e consulte o catálogo</option></select>
+          <p id="codex-legacy-catalog" class="model-key-note">O acesso ao modelo é confirmado ao concluir uma resposta.</p>
+          <button id="codex-legacy-use" class="source-action primary-action" type="button" disabled>Usar Codex para geração</button>
+          </details>
+        </section>
+        <section id="model-openrouter" class="model-section" aria-labelledby="provider-heading">
+          <div class="model-section-heading"><span class="model-step">02</span><div><h3 id="provider-heading">Conectar ao OpenRouter</h3><p>A chave é enviada ao backend local, validada e mantida somente na memória desta execução.</p></div></div>
+          <label for="model-api-key">Chave de API</label>
+          <div class="key-entry"><input id="model-api-key" type="password" maxlength="2048" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Cole sua chave do OpenRouter"><button id="model-connect" class="source-action primary-action" type="button" disabled>Validar e carregar</button></div>
+          <p class="model-key-note">O Studio limpa o campo após o envio. A resposta não inclui a chave e ela não é gravada em disco.</p>
+        </section>
+        <section class="model-section" aria-labelledby="models-heading">
+          <div class="model-section-heading"><span class="model-step">03</span><div><h3 id="models-heading">Selecionar modelos OpenRouter</h3><p>Chat e embeddings são configurados separadamente.</p></div></div>
+          <button id="model-load" class="source-action model-load" type="button" disabled>Atualizar catálogo</button>
+          <label for="model-chat">Modelo de chat</label><select id="model-chat" disabled><option value="">Conecte o OpenRouter para carregar opções</option></select>
+          <label for="model-embedding">Modelo de embeddings</label><select id="model-embedding" disabled><option value="">Conecte o OpenRouter para carregar opções</option></select>
+          <button id="model-save" class="source-action primary-action model-save" type="button" disabled>Usar estes modelos</button>
+        </section>
+        <p id="model-message" role="status" aria-live="polite"></p>
+        <p class="model-disclosure">Consultas e fontes podem ser enviadas ao OpenRouter e gerar custos. O Studio é local e não autentica usuários distintos; esta chave vale para a instância local inteira. Use apenas dados autorizados e não sensíveis.</p>
+        </div>
+      </dialog>
+      <dialog id="model-picker" class="model-picker" aria-labelledby="model-picker-title"><h2 id="model-picker-title" class="visually-hidden">Escolher modelo</h2><p id="picker-status" role="status" aria-live="polite"></p><div id="picker-list" class="picker-list"></div><button id="picker-connect" class="picker-connect" type="button">Conectar conta ChatGPT →</button></dialog>
+      <dialog id="chatgpt-welcome" class="model-dialog welcome-dialog" aria-labelledby="chatgpt-welcome-title">
+        <div class="dialog-heading"><div><p class="control-kicker">CHATGPT · USO DO PLANO</p><h2 id="chatgpt-welcome-title">You're using your ChatGPT plan</h2><p>Eligible requests in this app use your ChatGPT plan. You can manage usage in ChatGPT settings.</p></div></div>
+        <div class="chatgpt-actions"><a class="source-action" href="https://chatgpt.com/settings/usage" target="_blank" rel="noopener noreferrer">Manage usage</a><button id="chatgpt-welcome-ok" class="source-action primary-action" type="button">Got it</button></div>
+      </dialog>
+    </main>
+    <aside id="file-viewer" class="file-viewer" aria-labelledby="file-viewer-title" hidden>
+      <div id="file-viewer-resize" class="file-viewer-resize file-viewer-resize-w" data-edge="w" role="separator" aria-orientation="vertical" aria-label="Redimensionar visualizador de arquivo" tabindex="0" title="Arraste para ajustar largura e altura"></div>
+      <div class="file-viewer-resize file-viewer-resize-e" data-edge="e" aria-hidden="true"></div>
+      <div class="file-viewer-resize file-viewer-resize-n" data-edge="n" aria-hidden="true"></div>
+      <div class="file-viewer-resize file-viewer-resize-s" data-edge="s" aria-hidden="true"></div>
+      <div class="file-viewer-resize file-viewer-resize-nw" data-edge="nw" aria-hidden="true"></div>
+      <div class="file-viewer-resize file-viewer-resize-ne" data-edge="ne" aria-hidden="true"></div>
+      <div class="file-viewer-resize file-viewer-resize-sw" data-edge="sw" aria-hidden="true"></div>
+      <div class="file-viewer-resize file-viewer-resize-se" data-edge="se" aria-hidden="true"></div>
+      <div class="file-viewer-header" id="file-viewer-drag" tabindex="0" aria-label="Mover visualizador. Use as setas para reposicionar."><div class="file-viewer-heading"><span class="file-viewer-kicker">VISUALIZADOR DE ARQUIVO</span><h2 id="file-viewer-title" tabindex="-1">Arquivo</h2><span id="file-viewer-kind" class="file-viewer-kind"></span></div><div class="file-viewer-window-actions"><button id="file-viewer-maximize" type="button" aria-label="Maximizar visualizador" title="Maximizar">□</button><button id="file-viewer-close" type="button" aria-label="Fechar visualizador" title="Fechar">×</button></div></div>
+      <div id="file-viewer-status" class="file-viewer-status" role="status" aria-live="polite"></div>
+      <div id="file-viewer-content" class="file-viewer-content"></div>
+    </aside>
+  </div>
+</body>
+</html>

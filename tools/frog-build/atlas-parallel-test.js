@@ -1,0 +1,3 @@
+"use strict";
+const renderer = window.NexusAtlasRenderer.mount(document.getElementById("graph"), document.getElementById("labels"), document.getElementById("mini"), () => {}, edge => { document.getElementById("selected").textContent = "Selected: " + edge.evidenceId; });
+renderer.update({nodes: [{id:"a",label:"Synthetic A",kind:"entity",component:0,degree:3,x:-150,y:0},{id:"b",label:"Synthetic B",kind:"entity",component:0,degree:3,x:150,y:0}],edges:[{source:"a",target:"b",kind:"requires",evidenceId:"fixture-requires"},{source:"a",target:"b",kind:"explicit",evidenceId:"fixture-explicit"},{source:"b",target:"a",kind:"shared_terms",evidenceId:"fixture-related"}]});

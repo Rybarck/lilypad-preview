@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nexus-organizational-engine"
+version = "0.0.1.dev0"
+description = "Experimental contracts for evidence-grounded organizational retrieval"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.optional-dependencies]
+conversation = ["langgraph==1.2.24", "langgraph-checkpoint-sqlite==3.1.3"]
+files = ["pypdf==6.21.4", "python-docx==1.2.0"]
+chatgpt = ["cryptography==50.0.2", "keyring==25.7.0"]
+knowledge-linking = ["lightrag-hku==1.5.8"]
+local-embeddings = ["fastembed==0.9.1"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"nexus.studio" = ["*.png", "*.html", "*.js", "*.css", "*.LICENSE.txt"]
